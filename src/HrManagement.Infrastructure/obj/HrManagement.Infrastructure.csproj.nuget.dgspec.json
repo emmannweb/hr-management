@@ -1,0 +1,337 @@
+{
+  "format": 1,
+  "restore": {
+    "/home/emmann/Documents/dotnet project/HrManagement/src/HrManagement.Infrastructure/HrManagement.Infrastructure.csproj": {}
+  },
+  "projects": {
+    "/home/emmann/Documents/dotnet project/HrManagement/src/HrManagement.Application/HrManagement.Application.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/home/emmann/Documents/dotnet project/HrManagement/src/HrManagement.Application/HrManagement.Application.csproj",
+        "projectName": "HrManagement.Application",
+        "projectPath": "/home/emmann/Documents/dotnet project/HrManagement/src/HrManagement.Application/HrManagement.Application.csproj",
+        "packagesPath": "/home/emmann/.nuget/packages/",
+        "outputPath": "/home/emmann/Documents/dotnet project/HrManagement/src/HrManagement.Application/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/home/emmann/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net9.0"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net9.0": {
+            "targetAlias": "net9.0",
+            "projectReferences": {
+              "/home/emmann/Documents/dotnet project/HrManagement/src/HrManagement.Domain/HrManagement.Domain.csproj": {
+                "projectPath": "/home/emmann/Documents/dotnet project/HrManagement/src/HrManagement.Domain/HrManagement.Domain.csproj"
+              },
+              "/home/emmann/Documents/dotnet project/HrManagement/src/HrManagement.Shared/HrManagement.Shared.csproj": {
+                "projectPath": "/home/emmann/Documents/dotnet project/HrManagement/src/HrManagement.Shared/HrManagement.Shared.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "9.0.200"
+      },
+      "frameworks": {
+        "net9.0": {
+          "targetAlias": "net9.0",
+          "dependencies": {
+            "DistributedLock.Postgres": {
+              "target": "Package",
+              "version": "[1.3.0, )"
+            },
+            "Microsoft.Extensions.DependencyInjection.Abstractions": {
+              "target": "Package",
+              "version": "[9.0.9, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/usr/share/dotnet/sdk/9.0.203/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "/home/emmann/Documents/dotnet project/HrManagement/src/HrManagement.Domain/HrManagement.Domain.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/home/emmann/Documents/dotnet project/HrManagement/src/HrManagement.Domain/HrManagement.Domain.csproj",
+        "projectName": "HrManagement.Domain",
+        "projectPath": "/home/emmann/Documents/dotnet project/HrManagement/src/HrManagement.Domain/HrManagement.Domain.csproj",
+        "packagesPath": "/home/emmann/.nuget/packages/",
+        "outputPath": "/home/emmann/Documents/dotnet project/HrManagement/src/HrManagement.Domain/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/home/emmann/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net9.0"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net9.0": {
+            "targetAlias": "net9.0",
+            "projectReferences": {
+              "/home/emmann/Documents/dotnet project/HrManagement/src/HrManagement.Shared/HrManagement.Shared.csproj": {
+                "projectPath": "/home/emmann/Documents/dotnet project/HrManagement/src/HrManagement.Shared/HrManagement.Shared.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "9.0.200"
+      },
+      "frameworks": {
+        "net9.0": {
+          "targetAlias": "net9.0",
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/usr/share/dotnet/sdk/9.0.203/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "/home/emmann/Documents/dotnet project/HrManagement/src/HrManagement.Infrastructure/HrManagement.Infrastructure.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/home/emmann/Documents/dotnet project/HrManagement/src/HrManagement.Infrastructure/HrManagement.Infrastructure.csproj",
+        "projectName": "HrManagement.Infrastructure",
+        "projectPath": "/home/emmann/Documents/dotnet project/HrManagement/src/HrManagement.Infrastructure/HrManagement.Infrastructure.csproj",
+        "packagesPath": "/home/emmann/.nuget/packages/",
+        "outputPath": "/home/emmann/Documents/dotnet project/HrManagement/src/HrManagement.Infrastructure/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/home/emmann/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net9.0"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net9.0": {
+            "targetAlias": "net9.0",
+            "projectReferences": {
+              "/home/emmann/Documents/dotnet project/HrManagement/src/HrManagement.Application/HrManagement.Application.csproj": {
+                "projectPath": "/home/emmann/Documents/dotnet project/HrManagement/src/HrManagement.Application/HrManagement.Application.csproj"
+              },
+              "/home/emmann/Documents/dotnet project/HrManagement/src/HrManagement.Domain/HrManagement.Domain.csproj": {
+                "projectPath": "/home/emmann/Documents/dotnet project/HrManagement/src/HrManagement.Domain/HrManagement.Domain.csproj"
+              },
+              "/home/emmann/Documents/dotnet project/HrManagement/src/HrManagement.Shared/HrManagement.Shared.csproj": {
+                "projectPath": "/home/emmann/Documents/dotnet project/HrManagement/src/HrManagement.Shared/HrManagement.Shared.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "9.0.200"
+      },
+      "frameworks": {
+        "net9.0": {
+          "targetAlias": "net9.0",
+          "dependencies": {
+            "Dapper": {
+              "target": "Package",
+              "version": "[2.1.66, )"
+            },
+            "Microsoft.EntityFrameworkCore": {
+              "target": "Package",
+              "version": "[9.0.9, )"
+            },
+            "Microsoft.EntityFrameworkCore.Design": {
+              "target": "Package",
+              "version": "[9.0.9, )"
+            },
+            "Microsoft.Extensions.Configuration": {
+              "target": "Package",
+              "version": "[9.0.9, )"
+            },
+            "Microsoft.Extensions.Configuration.Abstractions": {
+              "target": "Package",
+              "version": "[9.0.9, )"
+            },
+            "Microsoft.Extensions.Configuration.Binder": {
+              "target": "Package",
+              "version": "[9.0.9, )"
+            },
+            "Microsoft.Extensions.DependencyInjection": {
+              "target": "Package",
+              "version": "[9.0.9, )"
+            },
+            "Microsoft.Extensions.DependencyInjection.Abstractions": {
+              "target": "Package",
+              "version": "[9.0.9, )"
+            },
+            "Microsoft.Extensions.Hosting.Abstractions": {
+              "target": "Package",
+              "version": "[9.0.9, )"
+            },
+            "Microsoft.Extensions.Options": {
+              "target": "Package",
+              "version": "[9.0.9, )"
+            },
+            "Microsoft.Extensions.Options.ConfigurationExtensions": {
+              "target": "Package",
+              "version": "[9.0.9, )"
+            },
+            "MySqlConnector": {
+              "target": "Package",
+              "version": "[2.5.0, )"
+            },
+            "Npgsql": {
+              "target": "Package",
+              "version": "[9.0.4, )"
+            },
+            "Npgsql.EntityFrameworkCore.PostgreSQL": {
+              "target": "Package",
+              "version": "[9.0.4, )"
+            },
+            "TimeZoneConverter": {
+              "target": "Package",
+              "version": "[7.2.0, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/usr/share/dotnet/sdk/9.0.203/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "/home/emmann/Documents/dotnet project/HrManagement/src/HrManagement.Shared/HrManagement.Shared.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/home/emmann/Documents/dotnet project/HrManagement/src/HrManagement.Shared/HrManagement.Shared.csproj",
+        "projectName": "HrManagement.Shared",
+        "projectPath": "/home/emmann/Documents/dotnet project/HrManagement/src/HrManagement.Shared/HrManagement.Shared.csproj",
+        "packagesPath": "/home/emmann/.nuget/packages/",
+        "outputPath": "/home/emmann/Documents/dotnet project/HrManagement/src/HrManagement.Shared/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/home/emmann/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net9.0"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net9.0": {
+            "targetAlias": "net9.0",
+            "projectReferences": {}
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "9.0.200"
+      },
+      "frameworks": {
+        "net9.0": {
+          "targetAlias": "net9.0",
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/usr/share/dotnet/sdk/9.0.203/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    }
+  }
+}

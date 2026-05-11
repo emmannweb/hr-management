@@ -1,0 +1,3 @@
+﻿<Project>
+  <Import Project="../build/HrManagement.Presentation.props" />
+</Project>

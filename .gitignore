@@ -1,0 +1,4 @@
+.vscode
+.config
+postgres_data
+pgadmin_data

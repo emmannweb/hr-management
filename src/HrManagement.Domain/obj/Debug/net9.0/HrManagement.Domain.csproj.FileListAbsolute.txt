@@ -1,0 +1,15 @@
+/home/emmann/Documents/dotnet project/HrManagement/src/HrManagement.Domain/bin/Debug/net9.0/HrManagement.Domain.deps.json
+/home/emmann/Documents/dotnet project/HrManagement/src/HrManagement.Domain/bin/Debug/net9.0/HrManagement.Domain.dll
+/home/emmann/Documents/dotnet project/HrManagement/src/HrManagement.Domain/bin/Debug/net9.0/HrManagement.Domain.pdb
+/home/emmann/Documents/dotnet project/HrManagement/src/HrManagement.Domain/bin/Debug/net9.0/HrManagement.Shared.dll
+/home/emmann/Documents/dotnet project/HrManagement/src/HrManagement.Domain/bin/Debug/net9.0/HrManagement.Shared.pdb
+/home/emmann/Documents/dotnet project/HrManagement/src/HrManagement.Domain/obj/Debug/net9.0/HrManagement.Domain.csproj.AssemblyReference.cache
+/home/emmann/Documents/dotnet project/HrManagement/src/HrManagement.Domain/obj/Debug/net9.0/HrManagement.Domain.GeneratedMSBuildEditorConfig.editorconfig
+/home/emmann/Documents/dotnet project/HrManagement/src/HrManagement.Domain/obj/Debug/net9.0/HrManagement.Domain.AssemblyInfoInputs.cache
+/home/emmann/Documents/dotnet project/HrManagement/src/HrManagement.Domain/obj/Debug/net9.0/HrManagement.Domain.AssemblyInfo.cs
+/home/emmann/Documents/dotnet project/HrManagement/src/HrManagement.Domain/obj/Debug/net9.0/HrManagement.Domain.csproj.CoreCompileInputs.cache
+/home/emmann/Documents/dotnet project/HrManagement/src/HrManagement.Domain/obj/Debug/net9.0/HrManage.6196FB80.Up2Date
+/home/emmann/Documents/dotnet project/HrManagement/src/HrManagement.Domain/obj/Debug/net9.0/HrManagement.Domain.dll
+/home/emmann/Documents/dotnet project/HrManagement/src/HrManagement.Domain/obj/Debug/net9.0/refint/HrManagement.Domain.dll
+/home/emmann/Documents/dotnet project/HrManagement/src/HrManagement.Domain/obj/Debug/net9.0/HrManagement.Domain.pdb
+/home/emmann/Documents/dotnet project/HrManagement/src/HrManagement.Domain/obj/Debug/net9.0/ref/HrManagement.Domain.dll
