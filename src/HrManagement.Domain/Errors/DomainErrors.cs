@@ -39,4 +39,28 @@ public static class DomainErrors
             "Falha ao remover um empregado."
         );
     }
+
+    public static class User
+    {
+        public static readonly Error EmailIsRequired = new(
+            "User.EmailIsRequired",
+            "O email é obrigatório."
+        );
+        public static readonly Error EmailIsInvalid = new(
+            "User.EmailIsInvalid",
+            "O email fornecido não é válido."
+        );
+        public static readonly Error PasswordHashIsRequired = new(
+            "User.PasswordHashIsRequired",
+            "A senha é obrigatória."
+        );
+        public static readonly Error EmailAlreadyInUse = new(
+            "User.EmailAlreadyInUse",
+            "O email já está em uso."
+        );
+        public static readonly Error InvalidCredentials = new(
+            "User.InvalidCredentials",
+            "Credenciais inválidas."
+        );
+    }
 }

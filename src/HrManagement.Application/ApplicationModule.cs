@@ -5,6 +5,8 @@ using HrManagement.Application.UseCases.Employees.GetEmployeePaginated;
 using HrManagement.Application.UseCases.Employees.GetEmployeeById;
 using HrManagement.Application.UseCases.Employees.UpdateEmployee;
 using HrManagement.Application.UseCases.Employees.RemoveEmployee;
+using HrManagement.Application.UseCases.Authentication.RegisterUser;
+using HrManagement.Application.UseCases.Authentication.LoginUser;
 
 namespace HrManagement.Application
 {
@@ -26,6 +28,9 @@ namespace HrManagement.Application
             services.AddScoped<IGetEmployeeByIdUseCase, GetEmployeeByIdUseCase>();
             services.AddScoped<IUpdateEmployeeUseCase, UpdateEmployeeUseCase>();
             services.AddScoped<IRemoveEmployeeUseCase, RemoveEmployeeUseCase>();
+
+            services.AddScoped<IRegisterUserUseCase, RegisterUserUseCase>();
+            services.AddScoped<ILoginUserUseCase, LoginUserUseCase>();
             return services;
         }
     }

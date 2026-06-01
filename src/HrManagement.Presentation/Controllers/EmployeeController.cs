@@ -7,6 +7,7 @@ using HrManagement.Application.UseCases.Employees.RegisterEmployee;
 using HrManagement.Application.UseCases.Employees.RemoveEmployee;
 using HrManagement.Application.UseCases.Employees.UpdateEmployee;
 using HrManagement.Shared.Results;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace HrManagement.Presentation.Controllers
@@ -20,6 +21,7 @@ namespace HrManagement.Presentation.Controllers
         public EmployeeController() { }
 
         [HttpPost]
+        [Authorize(Roles = "Admin")]
         [ProducesResponseType(typeof(Guid), StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
@@ -32,13 +34,14 @@ namespace HrManagement.Presentation.Controllers
             var result = await registerEmployeeUseCase.ExecuteAsync(input, cancellationToken);
 
             if (result.IsFailure)
-                return BadRequest(result.Error);
+                return HandleFailure(result);
 
             return Ok(result.Value);
         }
 
 
         [HttpGet("all")]
+        [Authorize]
         [ProducesResponseType(typeof(IEnumerable<EmployeeDto>), StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
         public async Task<IActionResult> GetAllEmployees(
@@ -52,6 +55,7 @@ namespace HrManagement.Presentation.Controllers
 
 
         [HttpGet()]
+        [Authorize]
         [ProducesResponseType(typeof(Paginated<EmployeeDto>), StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
         public async Task<IActionResult> GetEmployeePaginated(
@@ -71,6 +75,7 @@ namespace HrManagement.Presentation.Controllers
 
 
         [HttpGet("{id}")]
+        [Authorize]
         [ProducesResponseType(typeof(EmployeeDto), StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
@@ -89,6 +94,7 @@ namespace HrManagement.Presentation.Controllers
 
 
         [HttpPut("{id}")]
+        [Authorize(Roles = "Admin")]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
@@ -107,6 +113,7 @@ namespace HrManagement.Presentation.Controllers
         }
 
         [HttpDelete("{id}")]
+        [Authorize(Roles = "Admin")]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]

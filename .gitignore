@@ -4,3 +4,4 @@ postgres_data
 pgadmin_data
 bin/
 obj/
+Migrations

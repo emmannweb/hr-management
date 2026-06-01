@@ -4,8 +4,10 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.EntityFrameworkCore;
 using HrManagement.Domain.Repositories;
+using HrManagement.Domain.Services;
 using HrManagement.Infrastructure.Persistence.Repositories;
 using HrManagement.Infrastructure.Persistence;
+using HrManagement.Infrastructure.Services;
 
 namespace HrManagement.Infrastructure
 {
@@ -15,8 +17,11 @@ namespace HrManagement.Infrastructure
         {
             // Register infrastructure services here
             services
-            .AddDatabase(configuration)
-            .AddRepositories();
+                .AddDatabase(configuration)
+                .AddRepositories()
+                .AddServices();
+
+            services.Configure<JwtSettings>(configuration.GetSection("Jwt"));
             return services;
         }
 
@@ -24,6 +29,14 @@ namespace HrManagement.Infrastructure
         {
             // Register persistence services here
             services.AddScoped<IEmployeeRepository, EmployeeRepository>();
+            services.AddScoped<IUserRepository, UserRepository>();
+            return services;
+        }
+
+        public static IServiceCollection AddServices(this IServiceCollection services)
+        {
+            services.AddScoped<IPasswordHasher, PasswordHasher>();
+            services.AddScoped<ITokenGenerator, TokenGenerator>();
             return services;
         }
 
