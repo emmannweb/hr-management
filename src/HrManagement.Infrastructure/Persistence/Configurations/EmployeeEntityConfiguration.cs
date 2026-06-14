@@ -32,7 +32,16 @@ public class EmployeeEntityConfiguration : IEntityTypeConfiguration<Employee>
             .IsRequired()
             .HasColumnName("hire_date");
 
+        builder.Property(e => e.DepartmentId)
+            .IsRequired()
+            .HasColumnName("department_id");
+
         builder.Property(e => e.CreatedAt).HasColumnName("created_at");
         builder.Property(e => e.UpdatedAt).HasColumnName("updated_at");
+
+        builder.HasOne(e => e.Department)
+            .WithMany(d => d.Employees)
+            .HasForeignKey(e => e.DepartmentId)
+            .OnDelete(DeleteBehavior.Restrict);
     }
 }
