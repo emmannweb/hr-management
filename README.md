@@ -270,7 +270,7 @@ dotnet user-secrets set "Jwt:Key" "your-secure-secret-key-here"
 
 - **api** - .NET 9 web API (port 5158)
 - **db** - PostgreSQL 15 database (port 5432)
-- **pgadmin** - PostgreSQL administration (port 5050)
+- **pgadmin** - PostgreSQL administration (port 8080)
 
 ### Build Docker Image
 
