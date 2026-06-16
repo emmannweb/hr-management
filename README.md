@@ -88,8 +88,8 @@ tests/
    ```
 
 3. **Access the API:**
-   - API: `http://localhost:5000`
-   - Swagger UI: `http://localhost:5000/swagger/ui`
+   - API: `http://localhost:5158`
+   - Swagger UI: `http://localhost:5158/api-docs/index.html`
    - PgAdmin: `http://localhost:5050` (default: admin@example.com / admin)
 
 ### Option 2: Local Development
@@ -138,8 +138,8 @@ tests/
    ```
 
 7. **Access the API:**
-   - API: `http://localhost:5000`
-   - Swagger UI: `http://localhost:5000/swagger/ui`
+   - API: `http://localhost:5158`
+   - Swagger UI: `http://localhost:5158/api-docs/index.html`
 
 ## 📚 API Endpoints
 
@@ -168,7 +168,7 @@ tests/
 
 - `GET /health` - Service health status
 
-Detailed API documentation is available at `/swagger/ui` when the application is running.
+Detailed API documentation is available at `http://localhost:5158/api-docs/index.html` when the application is running.
 
 ## 🔐 Authentication
 
@@ -177,7 +177,7 @@ The API uses **JWT (JSON Web Tokens)** for authentication:
 1. **Obtain a token:**
 
    ```bash
-   curl -X POST http://localhost:5000/api/auth/login \
+   curl -X POST http://localhost:5158/api/auth/login \
      -H "Content-Type: application/json" \
      -d '{"username":"user","password":"password"}'
    ```
@@ -185,7 +185,7 @@ The API uses **JWT (JSON Web Tokens)** for authentication:
 2. **Use the token in requests:**
    ```bash
    curl -H "Authorization: Bearer {token}" \
-     http://localhost:5000/api/employees
+     http://localhost:5158/api/employees
    ```
 
 ## 📊 Database Schema
@@ -268,7 +268,7 @@ dotnet user-secrets set "Jwt:Key" "your-secure-secret-key-here"
 
 ### Docker Compose Services
 
-- **api** - .NET 9 web API (port 5000)
+- **api** - .NET 9 web API (port 5158)
 - **db** - PostgreSQL 15 database (port 5432)
 - **pgadmin** - PostgreSQL administration (port 5050)
 
@@ -281,7 +281,7 @@ docker build -t hrmanagement:latest .
 ### Run Container
 
 ```bash
-docker run -p 5000:5000 \
+docker run -p 5158:5158 \
   -e ConnectionStrings__DefaultConnection="Host=db;Port=5432;Database=hrmanagement;Username=postgres;Password=admin" \
   hrmanagement:latest
 ```
@@ -383,15 +383,15 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 
 ## 👥 Authors
 
-- **Your Name** - Initial work
+- **Emmanuel Francois** - Initial work
 
 ## 📞 Support
 
 For issues, questions, or suggestions:
 
 - Open an issue on GitHub
-- Contact: your-email@example.com
-- Documentation: [Wiki](https://github.com/yourusername/HrManagement/wiki)
+- Contact: emmanuelnoc@gmail.com
+- Documentation: [Wiki](https://github.com/emmannweb/HrManagement/wiki)
 
 ## 🔗 Related Resources
 
@@ -403,5 +403,5 @@ For issues, questions, or suggestions:
 
 ---
 
-**Last Updated:** 2024  
+**Last Updated:** 2026  
 **Status:** Active Development
