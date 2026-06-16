@@ -21,8 +21,8 @@ namespace HrManagement.Tests.Application.UseCases.Employees
             // Arrange
             var employees = new List<Employee>
             {
-                Employee.Create("John Doe", "Software Engineer", 60000m, DateOnly.FromDateTime(DateTime.Now)).Value,
-                Employee.Create("Jane Smith", "Project Manager", 80000m, DateOnly.FromDateTime(DateTime.Now)).Value
+                Employee.Create(Guid.NewGuid(), "John Doe", "Software Engineer", 60000m, DateOnly.FromDateTime(DateTime.Now)).Value,
+                Employee.Create(Guid.NewGuid(), "Jane Smith", "Project Manager", 80000m, DateOnly.FromDateTime(DateTime.Now)).Value
             };
             _repositoryMock
                 .Setup(repo => repo.GetAllAsync(It.IsAny<CancellationToken>()))

@@ -17,6 +17,7 @@ namespace HrManagement.Application.UseCases.Employees.RegisterEmployee
         {
 
             var employeeResult = Employee.Create(
+                input.DepartmentId,
                 input.Name,
                 input.Position,
                 input.Salary,

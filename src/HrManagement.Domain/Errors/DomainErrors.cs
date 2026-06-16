@@ -63,4 +63,32 @@ public static class DomainErrors
             "Credenciais inválidas."
         );
     }
+
+    public static class Department
+    {
+        public static readonly Error NameIsRequired = new(
+            "Department.NameIsRequired",
+            "O nome do departamento é obrigatório."
+        );
+        public static readonly Error NameIsInvalid = new(
+            "Department.NameIsInvalid",
+            "O nome do departamento não pode exceder 100 caracteres."
+        );
+        public static readonly Error DescriptionIsInvalid = new(
+            "Department.DescriptionIsInvalid",
+            "A descrição do departamento não pode exceder 500 caracteres."
+        );
+        public static readonly Error NotFound = new(
+            "Department.NotFound",
+            "Departamento não foi encontrado."
+        );
+        public static readonly Error CannotDeleteDepartmentWithEmployees = new(
+            "Department.CannotDeleteDepartmentWithEmployees",
+            "Não é possível deletar um departamento que possui funcionários."
+        );
+        public static readonly Error RemoveFailed = new(
+            "Department.RemoveFailed",
+            "Falha ao remover um departamento."
+        );
+    }
 }
