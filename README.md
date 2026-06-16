@@ -90,7 +90,7 @@ tests/
 3. **Access the API:**
    - API: `http://localhost:5158`
    - Swagger UI: `http://localhost:5158/api-docs/index.html`
-   - PgAdmin: `http://localhost:5050` (default: admin@example.com / admin)
+   - PgAdmin: `http://localhost:8080` (default: admin@example.com / admin)
 
 ### Option 2: Local Development
 
@@ -145,24 +145,24 @@ tests/
 
 ### Authentication
 
-- `POST /api/auth/register` - Register new user
-- `POST /api/auth/login` - Authenticate user (returns JWT token)
+- `POST /api/v1/auth/register` - Register new user
+- `POST /api/v1/auth/login` - Authenticate user (returns JWT token)
 
 ### Employees
 
-- `GET /api/employees` - Get all employees (with pagination)
-- `GET /api/employees/{id}` - Get employee by ID
-- `POST /api/employees` - Create new employee
-- `PUT /api/employees/{id}` - Update employee
-- `DELETE /api/employees/{id}` - Delete employee
+- `GET /api/v1/employees` - Get all employees (with pagination)
+- `GET /api/v1/employees/{id}` - Get employee by ID
+- `POST /api/v1/employees` - Create new employee
+- `PUT /api/v1/employees/{id}` - Update employee
+- `DELETE /api/v1/employees/{id}` - Delete employee
 
 ### Departments
 
-- `GET /api/departments` - Get all departments
-- `GET /api/departments/{id}` - Get department by ID
-- `POST /api/departments` - Create new department
-- `PUT /api/departments/{id}` - Update department
-- `DELETE /api/departments/{id}` - Delete department
+- `GET /api/v1/departments` - Get all departments
+- `GET /api/v1/departments/{id}` - Get department by ID
+- `POST /api/v1/departments` - Create new department
+- `PUT /api/v1/departments/{id}` - Update department
+- `DELETE /api/v1/departments/{id}` - Delete department
 
 ### Health Check
 
@@ -177,7 +177,7 @@ The API uses **JWT (JSON Web Tokens)** for authentication:
 1. **Obtain a token:**
 
    ```bash
-   curl -X POST http://localhost:5158/api/auth/login \
+   curl -X POST http://localhost:5158/api/v1/auth/login \
      -H "Content-Type: application/json" \
      -d '{"username":"user","password":"password"}'
    ```
@@ -185,7 +185,7 @@ The API uses **JWT (JSON Web Tokens)** for authentication:
 2. **Use the token in requests:**
    ```bash
    curl -H "Authorization: Bearer {token}" \
-     http://localhost:5158/api/employees
+     http://localhost:5158/api/v1/employees
    ```
 
 ## 📊 Database Schema
