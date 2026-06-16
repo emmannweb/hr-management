@@ -21,7 +21,7 @@ namespace HrManagement.Tests.Application.UseCases.Employees
         {
             // Arrange
             var employeeId = Guid.NewGuid();
-            var employee = Employee.Create("John Doe", "Software Engineer", 95000m, DateOnly.FromDateTime(DateTime.Now)).Value;
+            var employee = Employee.Create(Guid.NewGuid(), "John Doe", "Software Engineer", 95000m, DateOnly.FromDateTime(DateTime.Now)).Value;
 
             _repositoryMock
                 .Setup(repo => repo.GetByIdAsync(employeeId, It.IsAny<CancellationToken>()))

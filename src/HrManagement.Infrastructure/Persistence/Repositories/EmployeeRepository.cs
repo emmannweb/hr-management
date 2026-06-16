@@ -21,7 +21,7 @@ namespace HrManagement.Infrastructure.Persistence.Repositories
 
         public async Task<IEnumerable<Employee>> GetAllAsync(CancellationToken cancellationToken)
         {
-            return await _context.Employees.AsNoTracking().ToListAsync(cancellationToken);
+            return await _context.Employees.AsNoTracking().Include(e => e.Department).ToListAsync(cancellationToken);
         }
 
         public async Task<(long totalCount, ICollection<Employee> employees)> GetPaginatedAsync(
@@ -31,11 +31,11 @@ namespace HrManagement.Infrastructure.Persistence.Repositories
             CancellationToken cancellationToken
             )
         {
-            var query = _context.Employees.AsNoTracking();
-
+            var query = _context.Employees.AsNoTracking().Include(e => e.Department).AsQueryable(); ;
             if (!string.IsNullOrEmpty(name))
             {
-                query = query.Where(e => e.Name.ToLower().Contains(name.ToLower()));
+                // query = query.Where(e => e.Name.ToLower().Contains(name.ToLower()));
+                query = query.Where(e => EF.Functions.ILike(e.Name, $"%{name}%"));
             }
             var totalCount = await query.LongCountAsync(cancellationToken);
 
@@ -49,7 +49,7 @@ namespace HrManagement.Infrastructure.Persistence.Repositories
 
         public async Task<Employee?> GetByIdAsync(Guid id, CancellationToken cancellationToken)
         {
-            return await _context.Employees.AsNoTracking().FirstOrDefaultAsync(e => e.Id == id, cancellationToken);
+            return await _context.Employees.AsNoTracking().Include(e => e.Department).FirstOrDefaultAsync(e => e.Id == id, cancellationToken);
         }
 
         public async Task<bool> UpdateAsync(Employee employee, CancellationToken cancellationToken)

@@ -18,6 +18,7 @@ namespace HrManagement.Application.Mapping
                 Position = employee.Position,
                 Salary = employee.Salary,
                 HireDate = employee.HireDate,
+                Department = employee.Department?.ToDepartmentDto(),
                 CreatedAt = employee.CreatedAt,
                 UpdatedAt = employee.UpdatedAt
             };

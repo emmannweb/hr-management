@@ -21,7 +21,7 @@ namespace HrManagement.Tests.Application.UseCases.Employees
         {
             // Arrange
             var employeeId = Guid.NewGuid();
-            var existingEmployeeResult = Employee.Create("John Doe", "Software Engineer", 60000m, DateOnly.FromDateTime(DateTime.Now));
+            var existingEmployeeResult = Employee.Create(Guid.NewGuid(), "John Doe", "Software Engineer", 60000m, DateOnly.FromDateTime(DateTime.Now));
             var existingEmployee = existingEmployeeResult.Value;
 
             var input = new UpdateEmployeeInput

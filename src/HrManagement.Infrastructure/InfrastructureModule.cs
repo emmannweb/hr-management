@@ -30,6 +30,7 @@ namespace HrManagement.Infrastructure
             // Register persistence services here
             services.AddScoped<IEmployeeRepository, EmployeeRepository>();
             services.AddScoped<IUserRepository, UserRepository>();
+            services.AddScoped<IDepartmentRepository, DepartmentRepository>();
             return services;
         }
 

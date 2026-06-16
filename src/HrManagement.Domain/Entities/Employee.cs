@@ -6,22 +6,25 @@ namespace HrManagement.Domain.Entities
 
     public class Employee : Entity
     {
+        public Guid DepartmentId { get; private set; }
         public string Name { get; private set; }
         public string Position { get; private set; }
         public decimal Salary { get; private set; }
         public DateOnly HireDate { get; private set; }
+        public virtual Department? Department { get; private set; }
 
-        private Employee(string name, string position, decimal salary, DateOnly hireDate)
+        private Employee(Guid departmentId, string name, string position, decimal salary, DateOnly hireDate)
         {
             Id = Guid.NewGuid();
             CreatedAt = DateTime.UtcNow;
+            DepartmentId = departmentId;
             Name = name;
             Position = position;
             Salary = salary;
             HireDate = hireDate;
         }
 
-        public static Result<Employee> Create(string name, string position, decimal salary, DateOnly hireDate)
+        public static Result<Employee> Create(Guid departmentId, string name, string position, decimal salary, DateOnly hireDate)
         {
             if (string.IsNullOrWhiteSpace(name))
                 return Result.Failure<Employee>(DomainErrors.Employee.NameIsRequired);
@@ -30,7 +33,7 @@ namespace HrManagement.Domain.Entities
             if (salary <= 0)
                 return Result.Failure<Employee>(DomainErrors.Employee.SalaryMustBePositive);
 
-            return Result.Success(new Employee(name, position, salary, hireDate));
+            return Result.Success(new Employee(departmentId, name, position, salary, hireDate));
         }
 
         public void Update(string? name, string? position, decimal? salary)

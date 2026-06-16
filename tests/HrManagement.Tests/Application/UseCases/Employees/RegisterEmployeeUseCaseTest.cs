@@ -23,6 +23,7 @@ namespace HrManagement.Tests.Application.UseCases.Employees
             // Arrange
             var input = new RegisterEmployeeInput
             {
+                DepartmentId = Guid.NewGuid(),
                 Name = "John Doe",
                 Position = "Software Engineer",
                 Salary = 60000m,

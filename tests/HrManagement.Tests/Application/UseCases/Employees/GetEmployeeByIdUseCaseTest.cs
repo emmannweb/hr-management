@@ -23,6 +23,7 @@ namespace HrManagement.Tests.Application.UseCases.Employees
         {
 
             var employee = Employee.Create(
+                    Guid.NewGuid(),
                     name: "Sample Todo",
                     position: "Developer",
                     salary: 50000m,

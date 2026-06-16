@@ -27,9 +27,9 @@ namespace HrManagement.Tests.Application.UseCases.Employees
 
             var employees = new List<Employee>
             {
-                Employee.Create("John Doe", "Software Engineer", 60000m, DateOnly.FromDateTime(DateTime.Now)).Value,
-                Employee.Create("Jane Smith", "Project Manager", 80000m, DateOnly.FromDateTime(DateTime.Now)).Value,
-                Employee.Create("Bob Johnson", "QA Engineer", 50000m, DateOnly.FromDateTime(DateTime.Now)).Value
+                Employee.Create(Guid.NewGuid(), "John Doe", "Software Engineer", 60000m, DateOnly.FromDateTime(DateTime.Now)).Value,
+                Employee.Create(Guid.NewGuid(), "Jane Smith", "Project Manager", 80000m, DateOnly.FromDateTime(DateTime.Now)).Value,
+                Employee.Create(Guid.NewGuid(), "Bob Johnson", "QA Engineer", 50000m, DateOnly.FromDateTime(DateTime.Now)).Value
             };
             _repositoryMock
                 .Setup(repo => repo.GetPaginatedAsync(pageNumber, pageSize, name, It.IsAny<CancellationToken>()))
