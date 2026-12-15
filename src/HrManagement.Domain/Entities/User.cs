@@ -4,16 +4,16 @@ using HrManagement.Shared.Helper;
 
 namespace HrManagement.Domain.Entities
 {
-    public class User : Entity
+    public class User : Entity<Guid>
     {
         public string Email { get; private set; }
         public string PasswordHash { get; private set; }
         public string Role { get; private set; }
 
-        private User(string email, string passwordHash, string role)
+        private User() : base(Guid.NewGuid()) { }
+
+        private User(string email, string passwordHash, string role) : base(Guid.NewGuid())
         {
-            Id = Guid.NewGuid();
-            CreatedAt = DateTime.UtcNow;
             Email = email;
             PasswordHash = passwordHash;
             Role = string.IsNullOrWhiteSpace(role) ? "User" : role;

@@ -1,7 +1,8 @@
 services:
   db:
-    image: postgres:16
+    image: postgres:19-alpine
     container_name: postgres-hr-db
+    restart: unless-stopped
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: mysecretpassword
@@ -9,7 +10,7 @@ services:
     ports:
       - "5432:5432"
     volumes:
-      - ./postgres_data:/var/lib/postgresql/data
+      - ./postgres_data:/var/lib/postgresql
 
   web:
     build:
@@ -21,21 +22,6 @@ services:
       - ConnectionStrings__DefaultConnection=Host=db;Port=5432;Database=sampledb;Username=postgres;Password=mysecretpassword
     ports:
       - "5158:80"
-    depends_on:
-      - db
-    networks:
-      - default
-
-  pgadmin:
-    image: dpage/pgadmin4
-    restart: always
-    environment:
-      PGADMIN_DEFAULT_EMAIL: user@example.com
-      PGADMIN_DEFAULT_PASSWORD: adminpassword
-    ports:
-      - "8080:80"
-    volumes:
-      - ./pgadmin_data:/var/lib/pgadmin
     depends_on:
       - db
     networks:

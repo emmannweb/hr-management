@@ -4,17 +4,16 @@ using HrManagement.Domain.Errors;
 
 namespace HrManagement.Domain.Entities
 {
-
-    public class Department : Entity
+    public class Department : Entity<Guid>
     {
         public string Name { get; private set; }
         public string Description { get; private set; }
         public ICollection<Employee> Employees { get; set; } = [];
 
-        private Department(string name, string description)
+        private Department() : base(Guid.NewGuid()) { }
+
+        private Department(string name, string description) : base(Guid.NewGuid())
         {
-            Id = Guid.NewGuid();
-            CreatedAt = DateTime.UtcNow;
             Name = name;
             Description = description;
         }
@@ -23,18 +22,24 @@ namespace HrManagement.Domain.Entities
         {
             if (string.IsNullOrWhiteSpace(name))
                 return Result.Failure<Department>(DomainErrors.Department.NameIsRequired);
-            if (name.Length > 100)
+            if (string.IsNullOrWhiteSpace(description))
+                return Result.Failure<Department>(DomainErrors.Department.DescriptionIsRequired);
+
+            var trimmedName = name.Trim();
+            var trimmedDescription = description.Trim();
+
+            if (trimmedName.Length > 100)
                 return Result.Failure<Department>(DomainErrors.Department.NameIsInvalid);
-            if (!string.IsNullOrWhiteSpace(description) && description.Length > 500)
+            if (trimmedDescription.Length > 500)
                 return Result.Failure<Department>(DomainErrors.Department.DescriptionIsInvalid);
 
-            return Result.Success(new Department(name, description));
+            return Result.Success(new Department(trimmedName, trimmedDescription));
         }
 
         public void Update(string? name, string? description)
         {
-            Name = string.IsNullOrWhiteSpace(name) ? Name : name;
-            Description = string.IsNullOrWhiteSpace(description) ? Description : description;
+            Name = string.IsNullOrWhiteSpace(name) ? Name : name.Trim();
+            Description = string.IsNullOrWhiteSpace(description) ? Description : description.Trim();
             UpdatedAt = DateTime.UtcNow;
         }
     }

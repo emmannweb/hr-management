@@ -30,6 +30,14 @@ public static class DomainErrors
             "Employee.SalaryMustBePositive",
             "O salário deve ser um valor positivo."
         );
+        public static readonly Error DepartmentIsRequired = new(
+            "Employee.DepartmentIsRequired",
+            "O departamento é obrigatório."
+        );
+        public static readonly Error HireDateIsRequired = new(
+            "Employee.HireDateIsRequired",
+            "A data de contratação é obrigatória."
+        );
         public static readonly Error NotFound = new(
             "Employee.NotFound",
             "Empregado não foi encontrado."
@@ -69,6 +77,10 @@ public static class DomainErrors
         public static readonly Error NameIsRequired = new(
             "Department.NameIsRequired",
             "O nome do departamento é obrigatório."
+        );
+        public static readonly Error DescriptionIsRequired = new(
+            "Department.DescriptionIsRequired",
+            "A descrição do departamento é obrigatória."
         );
         public static readonly Error NameIsInvalid = new(
             "Department.NameIsInvalid",
