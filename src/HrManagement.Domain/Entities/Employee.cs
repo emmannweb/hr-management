@@ -12,7 +12,7 @@ namespace HrManagement.Domain.Entities
         public DateOnly HireDate { get; private set; }
         public virtual Department? Department { get; private set; }
 
-        private Employee() : base(Guid.NewGuid()) { }
+        private Employee() { }
 
         private Employee(Guid departmentId, string name, string position, decimal salary, DateOnly hireDate) : base(Guid.NewGuid())
         {

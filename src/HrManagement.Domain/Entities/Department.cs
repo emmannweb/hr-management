@@ -10,7 +10,7 @@ namespace HrManagement.Domain.Entities
         public string Description { get; private set; }
         public ICollection<Employee> Employees { get; set; } = [];
 
-        private Department() : base(Guid.NewGuid()) { }
+        private Department() { }
 
         private Department(string name, string description) : base(Guid.NewGuid())
         {

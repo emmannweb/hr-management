@@ -10,7 +10,7 @@ namespace HrManagement.Domain.Entities
         public string PasswordHash { get; private set; }
         public string Role { get; private set; }
 
-        private User() : base(Guid.NewGuid()) { }
+        private User() { }
 
         private User(string email, string passwordHash, string role) : base(Guid.NewGuid())
         {
